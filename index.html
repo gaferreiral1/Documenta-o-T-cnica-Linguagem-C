@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documentação Linguagem C</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+
+    <nav id="navbar">
+      <header>
+        Linguagem C
+        <span>documentação técnica</span>
+      </header>
+      <a class="nav-link" href="#Introdução">Introdução</a>
+      <a class="nav-link" href="#O_que_você_deve_saber">O que você deve saber</a>
+      <a class="nav-link" href="#Olá,_Mundo">Olá, Mundo</a>
+      <a class="nav-link" href="#Variáveis_e_Tipos">Variáveis e Tipos</a>
+      <a class="nav-link" href="#Declarando_Variáveis">Declarando Variáveis</a>
+      <a class="nav-link" href="#Escopo_de_Variáveis">Escopo de Variáveis</a>
+      <a class="nav-link" href="#Constantes">Constantes</a>
+      <a class="nav-link" href="#Operadores">Operadores</a>
+      <a class="nav-link" href="#Estrutura_if...else">Estrutura if...else</a>
+      <a class="nav-link" href="#Laço_while">Laço while</a>
+      <a class="nav-link" href="#Laço_for">Laço for</a>
+      <a class="nav-link" href="#Funções">Funções</a>
+      <a class="nav-link" href="#Ponteiros">Ponteiros</a>
+      <a class="nav-link" href="#Referência">Referência</a>
+    </nav>
+
+    <main id="main-doc">
+
+      <section class="main-section" id="Introdução">
+        <header data-num="01">Introdução</header>
+        <p>
+          A linguagem C é uma linguagem de programação de propósito geral, imperativa e procedural,
+          desenvolvida por Dennis Ritchie no Bell Labs entre 1969 e 1973. Ela é considerada uma das
+          linguagens mais influentes da história da computação, sendo a base para diversas outras
+          linguagens como C++, Java, C# e Python.
+        </p>
+        <p>
+          C fornece construções que mapeiam eficientemente para instruções de máquina típicas e
+          foi amplamente utilizada em aplicações antes restritas à linguagem de montagem (assembly).
+          Sistemas operacionais como Unix, Linux e o kernel do Windows foram escritos em C.
+        </p>
+        <ul>
+          <li><strong>Portabilidade</strong> — o mesmo código-fonte pode ser compilado em diferentes plataformas.</li>
+          <li><strong>Eficiência</strong> — acesso direto à memória e ao hardware.</li>
+          <li><strong>Base da computação moderna</strong> — drivers, sistemas embarcados, kernels de SO.</li>
+          <li><strong>Linguagem estruturada</strong> — organização em funções e módulos.</li>
+        </ul>
+      </section>
+
+      <section class="main-section" id="O_que_você_deve_saber">
+        <header data-num="02">O que você deve saber</header>
+        <p>Este guia pressupõe que você já possua os seguintes conhecimentos básicos:</p>
+        <ul>
+          <li>Noções fundamentais de lógica de programação (sequência, decisão, repetição).</li>
+          <li>Familiaridade com o uso do terminal e linha de comando.</li>
+          <li>Um compilador C instalado — recomendamos o GCC (disponível no Linux, macOS e Windows via MinGW).</li>
+          <li>Um editor de texto ou IDE (VS Code, Code::Blocks, CLion etc.).</li>
+        </ul>
+        <div class="tip">// Para verificar se o GCC está instalado, execute: gcc --version</div>
+      </section>
+
+      <section class="main-section" id="Olá,_Mundo">
+        <header data-num="03">Olá, Mundo</header>
+        <p>
+          Todo programa C começa pela função <code>main()</code>. Veja o programa mais simples possível em C:
+        </p>
+        <pre data-lang="C"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    printf("Olá, Mundo!\n");
+    return 0;
+}</code></pre>
+        <p>Para compilar e executar pelo terminal:</p>
+        <pre data-lang="SHELL"><code># Compilar
+gcc ola.c -o ola
+
+# Executar
+./ola</code></pre>
+        <div class="info">// A biblioteca &lt;stdio.h&gt; fornece funções como printf() e scanf().</div>
+      </section>
+
+      <section class="main-section" id="Variáveis_e_Tipos">
+        <header data-num="04">Variáveis e Tipos</header>
+        <p>
+          Em C, toda variável deve ser declarada com um <strong>tipo</strong> antes de ser usada.
+          O tipo define o tamanho em memória e as operações permitidas.
+        </p>
+        <table>
+          <thead>
+            <tr><th>Tipo</th><th>Tamanho típico</th><th>Descrição</th><th>Exemplo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>char</code></td><td>1 byte</td><td>Caractere ou inteiro pequeno</td><td><code>'A'</code></td></tr>
+            <tr><td><code>int</code></td><td>4 bytes</td><td>Número inteiro</td><td><code>42</code></td></tr>
+            <tr><td><code>float</code></td><td>4 bytes</td><td>Ponto flutuante simples</td><td><code>3.14f</code></td></tr>
+            <tr><td><code>double</code></td><td>8 bytes</td><td>Ponto flutuante duplo</td><td><code>3.14159</code></td></tr>
+            <tr><td><code>long</code></td><td>8 bytes</td><td>Inteiro longo</td><td><code>1000000L</code></td></tr>
+            <tr><td><code>void</code></td><td>—</td><td>Ausência de tipo</td><td>retorno de função</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="main-section" id="Declarando_Variáveis">
+        <header data-num="05">Declarando Variáveis</header>
+        <p>
+          A sintaxe de declaração segue o padrão <code>tipo nome = valor;</code>.
+          Variáveis podem ser declaradas com ou sem inicialização:
+        </p>
+        <pre data-lang="C"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int    pontos   = 100;
+    float  vida     = 98.5f;
+    char   classe   = 'A';
+    double dinheiro = 999.99;
+
+    printf("Pontos: %d\n", pontos);
+    printf("Vida: %.1f\n", vida);
+    printf("Classe: %c\n", classe);
+
+    return 0;
+}</code></pre>
+        <div class="warn">// ATENÇÃO: variáveis locais não inicializadas contêm lixo de memória. Sempre inicialize!</div>
+      </section>
+
+      <section class="main-section" id="Escopo_de_Variáveis">
+        <header data-num="06">Escopo de Variáveis</header>
+        <p>
+          O <strong>escopo</strong> define em qual parte do código uma variável é acessível.
+          Em C existem dois escopos principais:
+        </p>
+        <ul>
+          <li><strong>Global</strong> — declarada fora de qualquer função; acessível por todo o programa.</li>
+          <li><strong>Local</strong> — declarada dentro de uma função ou bloco; acessível apenas naquele contexto.</li>
+        </ul>
+        <pre data-lang="C"><code>#include &lt;stdio.h&gt;
+
+int global = 10;
+
+void exibir() {
+    int local = 5;
+    printf("global=%d, local=%d\n", global, local);
+}
+
+int main() {
+    exibir();
+    return 0;
+}</code></pre>
+      </section>
+
+      <section class="main-section" id="Constantes">
+        <header data-num="07">Constantes</header>
+        <p>
+          Em C, constantes podem ser definidas com a palavra-chave
+          <code>const</code> ou com a diretiva <code>#define</code>.
+        </p>
+        <pre data-lang="C"><code>#include &lt;stdio.h&gt;
+
+#define PI     3.14159
+#define MAX_HP 100
+
+int main() {
+    const float GRAVIDADE = 9.8f;
+
+    printf("PI = %.5f\n", PI);
+    printf("HP maximo = %d\n", MAX_HP);
+    printf("Gravidade = %.1f m/s\n", GRAVIDADE);
+
+    return 0;
+}</code></pre>
+        <div class="tip">// Prefira const a #define quando precisar de verificação de tipo em tempo de compilação.</div>
+      </section>
+
+      <section class="main-section" id="Operadores">
+        <header data-num="08">Operadores</header>
+        <p>C possui um conjunto rico de operadores organizados em categorias:</p>
+        <table>
+          <thead>
+            <tr><th>Categoria</th><th>Operadores</th><th>Exemplo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Aritméticos</td><td><code>+ - * / %</code></td><td><code>x = 10 % 3;</code></td></tr>
+            <tr><td>Relacionais</td><td><code>== != &gt; &lt; &gt;= &lt;=</code></td><td><code>if (a == b)</code></td></tr>
+            <tr><td>Lógicos</td><td><code>&amp;&amp; || !</code></td><td><code>if (x &gt; 0 &amp;&amp; y &gt; 0)</code></td></tr>
+            <tr><td>Atribuição</td><td><code>= += -= *= /=</code></td><td><code>x += 5;</code></td></tr>
+            <tr><td>Bit a bit</td><td><code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code></td><td><code>flags |= 0x01;</code></td></tr>
+            <tr><td>Incremento</td><td><code>++ --</code></td><td><code>i++; --j;</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="main-section" id="Estrutura_if...else">
+        <header data-num="09">Estrutura if...else</header>
+        <p>
+          Use <code>if</code> para executar um bloco quando uma condição for verdadeira
+          e <code>else</code> para o caso contrário:
+        </p>
+        <pre data-lang="C"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int pontos = 75;
+
+    if (pontos &gt;= 90) {
+        printf("Rank: S - Mestre!\n");
+    } else if (pontos &gt;= 70) {
+        printf("Rank: A - Excelente!\n");
+    } else if (pontos &gt;= 50) {
+        printf("Rank: B - Bom!\n");
+    } else {
+        printf("Rank: F - Game Over!\n");
+    }
+
+    return 0;
+}</code></pre>
+        <p>Para múltiplas opções com base em um valor inteiro, use <code>switch</code>:</p>
+        <pre data-lang="C"><code>switch (opcao) {
+    case 1: printf("Novo Jogo\n");  break;
+    case 2: printf("Continuar\n"); break;
+    case 3: printf("Sair\n");      break;
+    default: printf("Invalido\n");
+}</code></pre>
+      </section>
+
+      <section class="main-section" id="Laço_while">
+        <header data-num="10">Laço while</header>
+        <p>
+          O laço <code>while</code> repete um bloco enquanto a condição for verdadeira.
+          A condição é verificada <em>antes</em> de cada iteração:
+        </p>
+        <pre data-lang="C"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int vida = 5;
+
+    while (vida &gt; 0) {
+        printf("Vida restante: %d\n", vida);
+        vida--;
+    }
+
+    printf("Game Over!\n");
+    return 0;
+}</code></pre>
+        <p>
+          O laço <code>do...while</code> executa o bloco ao menos uma vez,
+          pois a condição é verificada <em>após</em> a primeira execução:
+        </p>
+        <pre data-lang="C"><code>int n;
+do {
+    scanf("%d", &amp;n);
+} while (n &lt;= 0);</code></pre>
+      </section>
+
+      <section class="main-section" id="Laço_for">
+        <header data-num="11">Laço for</header>
+        <p>
+          O laço <code>for</code> é ideal quando o número de iterações é conhecido.
+          Sua sintaxe reúne inicialização, condição e incremento em uma única linha:
+        </p>
+        <pre data-lang="C"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    for (int i = 1; i &lt;= 5; i++) {
+        printf("Fase %d\n", i);
+    }
+
+    int scores[] = {85, 92, 67, 100, 78};
+    int total = 0;
+
+    for (int i = 0; i &lt; 5; i++) {
+        total += scores[i];
+    }
+    printf("Pontuacao total: %d\n", total);
+
+    return 0;
+}</code></pre>
+        <div class="tip">// Arrays em C começam no índice 0. Um array de tamanho N tem índices de 0 a N-1.</div>
+      </section>
+
+      <section class="main-section" id="Funções">
+        <header data-num="12">Funções</header>
+        <p>
+          Funções permitem organizar o código em blocos reutilizáveis. Em C, toda função
+          deve ser declarada antes de ser chamada:
+        </p>
+        <pre data-lang="C"><code>#include &lt;stdio.h&gt;
+
+int somar(int a, int b);
+void exibirResultado(int valor);
+
+int main() {
+    int resultado = somar(30, 12);
+    exibirResultado(resultado);
+    return 0;
+}
+
+int somar(int a, int b) {
+    return a + b;
+}
+
+void exibirResultado(int valor) {
+    printf("Resultado: %d\n", valor);
+}</code></pre>
+        <p>
+          Funções com retorno <code>void</code> não retornam valor. As demais
+          devem usar a instrução <code>return</code>.
+        </p>
+      </section>
+
+      <section class="main-section" id="Ponteiros">
+        <header data-num="13">Ponteiros</header>
+        <p>
+          Um <strong>ponteiro</strong> é uma variável que armazena o <em>endereço de memória</em>
+          de outra variável. É um dos conceitos mais poderosos da linguagem C.
+        </p>
+        <pre data-lang="C"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int hp = 100;
+    int *ptr = &amp;hp;
+
+    printf("Valor de hp:        %d\n", hp);
+    printf("Endereco de hp:     %p\n", &amp;hp);
+    printf("Valor via ponteiro: %d\n", *ptr);
+
+    *ptr = 50;
+    printf("hp apos *ptr=50:    %d\n", hp);
+
+    return 0;
+}</code></pre>
+        <table>
+          <thead>
+            <tr><th>Operador</th><th>Nome</th><th>Descrição</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&amp;</code></td><td>Endereço-de</td><td>Retorna o endereço de memória de uma variável</td></tr>
+            <tr><td><code>*</code></td><td>Indireção</td><td>Acessa o valor no endereço apontado</td></tr>
+          </tbody>
+        </table>
+        <div class="warn">// Ponteiros não inicializados causam comportamento indefinido. Sempre inicialize com NULL ou um endereço válido.</div>
+      </section>
+
+      <section class="main-section" id="Referência">
+        <header data-num="14">Referência</header>
+        <p>
+          Esta documentação foi elaborada com base nas seguintes referências:
+        </p>
+        <ul>
+          <li>
+            <a href="https://devdocs.io/c/" target="_blank" rel="noopener">DevDocs — C Reference</a>
+            — referência rápida e bem organizada da linguagem C.
+          </li>
+          <li>
+            <a href="https://en.cppreference.com/w/c" target="_blank" rel="noopener">cppreference.com — C language</a>
+            — documentação técnica detalhada do padrão C.
+          </li>
+          <li>
+            <a href="https://www.gnu.org/software/gnu-c-manual/" target="_blank" rel="noopener">GNU C Language Reference Manual</a>
+            — manual completo da linguagem C pela GNU.
+          </li>
+          <li>
+            Kernighan, B. W. e Ritchie, D. M. — The C Programming Language, 2ª ed. — a obra clássica que define a linguagem.
+          </li>
+        </ul>
+      </section>
+
+    </main>
+    <script type="module" src="main.js"></script>
+    <script src="https://cdn.freecodecamp.org/testable-projects-fcc/v1/bundle.js"></script>
+  </body>
+</html>
